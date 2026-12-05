@@ -1,4 +1,4 @@
-import { defineSecret, defineString } from "firebase-functions/params";
+import { defineBoolean, defineSecret, defineString } from "firebase-functions/params";
 
 /**
  * Credentials live in Secret Manager, never in Firestore. A Firestore document
@@ -18,6 +18,15 @@ export const RESEND_API_KEY = defineSecret("RESEND_API_KEY");
 export const APP_BASE_URL = defineString("APP_BASE_URL", {
   default: "https://opsp.smallgiantsonline.com",
   description: "Base URL used to build deep links in emails and notifications.",
+});
+
+/**
+ * Off for deployments without a verified Resend domain. Keep in step with
+ * NEXT_PUBLIC_EMAIL_NOTIFICATIONS in the app, which hides the email option.
+ */
+export const EMAIL_NOTIFICATIONS = defineBoolean("EMAIL_NOTIFICATIONS", {
+  default: false,
+  description: "Send notification email through Resend.",
 });
 
 /**

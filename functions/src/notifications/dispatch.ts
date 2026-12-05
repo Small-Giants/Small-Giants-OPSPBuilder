@@ -1,6 +1,7 @@
 import { logger } from "firebase-functions";
 import { getMessaging } from "firebase-admin/messaging";
 import { db } from "../firestore";
+import { EMAIL_NOTIFICATIONS } from "../config";
 import { deepLink, sendEmail } from "./email";
 import {
   channelsFor,
@@ -10,6 +11,12 @@ import {
   type NotificationPreferences,
 } from "./types";
 import type { UserRecord } from "../types";
+
+/** Errors meaning the token will never work again. */
+const DEAD_TOKEN_ERRORS = new Set([
+  "messaging/registration-token-not-registered",
+  "messaging/invalid-registration-token",
+]);
 
 /** Repeats inside this window collapse into the existing notification. */
 const DEDUPE_WINDOW_MS = 6 * 60 * 60 * 1000;
@@ -58,7 +65,7 @@ export async function dispatch(intents: NotificationIntent[]): Promise<number> {
           await db().collection(`users/${recipientId}/notifications`).add(doc);
         }
 
-        if (channels.email && profile.email) {
+        if (channels.email && profile.email && EMAIL_NOTIFICATIONS.value()) {
           await sendEmail({
             to: profile.email,
             subject: intent.title,
@@ -128,20 +135,30 @@ async function sendPush(
   const tokens = tokensSnap.docs.map((d) => d.id).filter(Boolean);
   if (tokens.length === 0) return;
 
+  // Only a webpush notification, never a top-level one: with both, the
+  // service worker's SDK would show the message twice.
   const response = await getMessaging().sendEachForMulticast({
     tokens,
-    notification: { title: intent.title, body: intent.body },
-    webpush: {
-      fcmOptions: { link: url },
-      notification: { icon: "/icon-192.png", tag: intent.dedupeKey },
-    },
     data: { view: intent.view, goalId: intent.goalId ?? "", url },
+    webpush: {
+      notification: {
+        title: intent.title,
+        body: intent.body,
+        icon: "/icon-192.png",
+        badge: "/badge-96.png",
+        tag: intent.dedupeKey,
+      },
+      fcmOptions: url.startsWith("https://") ? { link: url } : undefined,
+      headers: { Urgency: "high", TTL: String(60 * 60 * 24) },
+    },
   });
 
   // Tokens go stale when a browser profile is cleared; drop them so the list
-  // does not grow forever.
+  // does not grow forever. Other failures may be transient, so keep the token.
   const stale = response.responses
-    .map((r, index) => (r.success ? null : tokens[index]))
+    .map((r, index) =>
+      !r.success && r.error && DEAD_TOKEN_ERRORS.has(r.error.code) ? tokens[index] : null
+    )
     .filter((token): token is string => Boolean(token));
 
   await Promise.all(

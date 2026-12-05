@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useNotifications } from "@/hooks/use-notifications";
+import { usePushNotifications } from "@/hooks/use-push-notifications";
+import PushOptIn from "@/components/PushOptIn";
 import type { AppNotification, NotificationKind } from "@/types";
 import {
   AlertTriangle,
@@ -51,6 +53,7 @@ interface NotificationCenterProps {
 export default function NotificationCenter({ onNavigate }: NotificationCenterProps) {
   const { notifications, unreadCount, markRead, markAllRead, dismiss } =
     useNotifications();
+  const push = usePushNotifications({ listen: true });
   const [open, setOpen] = useState(false);
 
   const handleOpen = (notification: AppNotification) => {
@@ -88,6 +91,12 @@ export default function NotificationCenter({ onNavigate }: NotificationCenterPro
             </Button>
           )}
         </div>
+
+        {push.status !== null && push.status !== "granted" && (
+          <div className="px-4 py-3 border-b bg-primary/5 border-l-4 border-l-primary">
+            <PushOptIn status={push.status} enabling={push.enabling} onEnable={push.enable} />
+          </div>
+        )}
 
         <ScrollArea className="max-h-96">
           {notifications.length === 0 ? (

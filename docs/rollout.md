@@ -10,12 +10,14 @@ Order of operations for going live and retiring Workleap.
 - [ ] Store the credentials in Secret Manager:
       `firebase functions:secrets:set CLICKUP_API_TOKEN` and
       `firebase functions:secrets:set RESEND_API_KEY`.
-- [ ] Add the web push key as `NEXT_PUBLIC_FIREBASE_VAPID_KEY` in `.env.local`
-      and in the hosting build environment. Without it the push toggle stays
-      disabled and explains why, rather than failing at runtime.
-- [ ] Verify the `EMAIL_FROM` domain in the Resend dashboard and publish the
-      DKIM and SPF records. Resend returns a 403 for any unverified sending
-      domain, so nothing arrives until this is done.
+- [ ] Push needs no setup: without `NEXT_PUBLIC_FIREBASE_VAPID_KEY`, Firebase
+      uses its default web push key.
+- [ ] Email is off unless `EMAIL_NOTIFICATIONS=true` in the functions `.env`
+      file and `NEXT_PUBLIC_EMAIL_NOTIFICATIONS=true` in the app build. The
+      Small Giants deployment leaves both off. To turn email on for a client
+      deployment, verify the `EMAIL_FROM` domain in the Resend dashboard and
+      publish its DKIM and SPF records first; Resend returns a 403 for any
+      unverified sending domain.
 - [ ] `npm run verify` passes: typecheck, functions build, app tests, functions
       tests.
 - [ ] `npm run test:rules` passes. It needs a JDK on PATH for the Firestore
@@ -122,13 +124,20 @@ Run through this as a normal user, not as an admin, and then again as an admin.
       and notifies admins.
 
 **Notifications**
-- [ ] Assigning a goal emails the new owner and lands in their in-app inbox.
+- [ ] Assigning a goal lands in the new owner's in-app inbox and pushes to
+      their devices.
 - [ ] Editing your own goal does **not** notify you.
 - [ ] Marking a goal complete notifies the owner, contributors, and the
       team leader once each.
-- [ ] Push works on Chrome desktop after enabling it in Notification settings.
-- [ ] Weekly digest mode suppresses immediate email but keeps the inbox.
-- [ ] A link in an email opens the app on the right view.
+- [ ] The bell menu offers **Turn on notifications**; tapping it shows a
+      "Notifications are on" test notification.
+- [ ] On an iPhone in Safari, the bell explains Add to Home Screen. After
+      installing, notifications can be turned on from the Home Screen app.
+- [ ] A push arriving while the app is open shows as an in-app toast, not a
+      second system notification.
+- [ ] Tapping a push opens the app on the right view.
+- [ ] Signing out stops pushes to that device.
+- [ ] Weekly digest mode suppresses immediate push but keeps the inbox.
 
 **Exports and rollups**
 - [ ] The Goal Tree section appears in the PDF export with quarterly values.

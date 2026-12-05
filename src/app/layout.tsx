@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans, Roboto_Slab } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   title: APP_NAME,
   description: `${APP_TAGLINE} for ${COMPANY_NAME}`,
   applicationName: APP_NAME,
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#319899",
 };
 
 export default function RootLayout({

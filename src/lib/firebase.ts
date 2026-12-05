@@ -28,5 +28,5 @@ if (
   connectFunctionsEmulator(functions, "127.0.0.1", 5001);
 }
 
-export { app, auth, db, functions };
+export { app, auth, db, functions, firebaseConfig };
 

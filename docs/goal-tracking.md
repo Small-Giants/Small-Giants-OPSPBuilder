@@ -131,7 +131,10 @@ contributor, when a goal you are on goes at risk or completes, and when a
 quarter check-in is coming due.
 
 Change what reaches you, and through which channel, under the bell menu,
-Notification settings. Turning on **Weekly digest only** holds email and push
-and sends one Monday summary instead; the in-app inbox keeps working normally.
+Notification settings. Turning on **Weekly digest only** holds push
+notifications and sends one Monday summary instead; the in-app inbox keeps
+working normally.
 
-Push notifications are per browser. Enable them on each machine you use.
+Push notifications are per device. Turn them on from the bell menu on each
+browser and phone you use. On an iPhone, add Cascade to your Home Screen from
+Safari's Share menu first, then turn notifications on from the Home Screen app.

@@ -12,6 +12,7 @@ import {
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
+import { removePushToken } from '@/lib/push';
 
 // Allowed email domain for Google sign-in
 const ALLOWED_DOMAIN = 'smallgiantsonline.com';
@@ -176,6 +177,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     try {
+      if (auth.currentUser) await removePushToken(auth.currentUser.uid);
       await signOut(auth);
       router.push('/auth');
     } catch {

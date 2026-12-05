@@ -10,14 +10,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
-import { checkPushSupport, disablePush, enablePush } from "@/lib/push";
+import PushOptIn from "@/components/PushOptIn";
+import { usePushNotifications } from "@/hooks/use-push-notifications";
+import { EMAIL_NOTIFICATIONS_ENABLED } from "@/lib/features";
 import {
   DEFAULT_PREFERENCES,
   NOTIFICATION_KINDS,
@@ -26,9 +27,19 @@ import {
   type NotificationKind,
   type NotificationPreferences,
 } from "@/types";
-import { BellIcon, Loader2, Smartphone } from "lucide-react";
+import { BellIcon, Smartphone } from "lucide-react";
 
-const PUSH_TOKEN_STORAGE_KEY = "opsp:pushToken";
+const CHANNELS = EMAIL_NOTIFICATIONS_ENABLED
+  ? (["inApp", "email", "push"] as const)
+  : (["inApp", "push"] as const);
+
+const CHANNEL_LABELS = { inApp: "In app", email: "Email", push: "Push" } as const;
+
+const GRID_COLUMNS = EMAIL_NOTIFICATIONS_ENABLED
+  ? "grid-cols-[1fr_auto_auto_auto]"
+  : "grid-cols-[1fr_auto_auto]";
+
+const DELIVERY = EMAIL_NOTIFICATIONS_ENABLED ? "email and push" : "push";
 
 export default function NotificationSettings() {
   const { toast } = useToast();
@@ -37,16 +48,7 @@ export default function NotificationSettings() {
   const [preferences, setPreferences] =
     useState<NotificationPreferences>(DEFAULT_PREFERENCES);
   const [saving, setSaving] = useState(false);
-  const [pushToken, setPushToken] = useState<string | null>(null);
-  const [pushBusy, setPushBusy] = useState(false);
-
-  const pushSupport = checkPushSupport();
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setPushToken(window.localStorage.getItem(PUSH_TOKEN_STORAGE_KEY));
-    }
-  }, []);
+  const push = usePushNotifications();
 
   useEffect(() => {
     if (!user?.uid) return;
@@ -94,35 +96,6 @@ export default function NotificationSettings() {
       },
     });
 
-  const togglePush = async () => {
-    if (!user?.uid) return;
-    setPushBusy(true);
-    try {
-      if (pushToken) {
-        await disablePush(user.uid, pushToken);
-        window.localStorage.removeItem(PUSH_TOKEN_STORAGE_KEY);
-        setPushToken(null);
-        toast({ title: "Push turned off for this browser" });
-      } else {
-        const token = await enablePush(user.uid);
-        window.localStorage.setItem(PUSH_TOKEN_STORAGE_KEY, token);
-        setPushToken(token);
-        toast({
-          title: "Push enabled",
-          description: "This browser will now receive notifications.",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "Push not enabled",
-        description: error?.message ?? "Unknown error.",
-        variant: "destructive",
-      });
-    } finally {
-      setPushBusy(false);
-    }
-  };
-
   const visibleKinds = NOTIFICATION_KINDS.filter(
     (kind) => kind !== "sync_failed" || hasRole("admin")
   );
@@ -141,28 +114,18 @@ export default function NotificationSettings() {
 
       <Card>
         <CardHeader>
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <CardTitle className="text-base flex items-center gap-2">
-                <Smartphone className="w-4 h-4" />
-                Push on this browser
-              </CardTitle>
-              <CardDescription>
-                {pushSupport.supported
-                  ? "Notifications appear even when the Cascade tab is closed. Enable this on each browser you use."
-                  : pushSupport.reason}
-              </CardDescription>
-            </div>
-            <Button
-              variant={pushToken ? "outline" : "default"}
-              onClick={togglePush}
-              disabled={!pushSupport.supported || pushBusy}
-            >
-              {pushBusy && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-              {pushToken ? "Turn off" : "Enable push"}
-            </Button>
-          </div>
+          <CardTitle className="text-base flex items-center gap-2">
+            <Smartphone className="w-4 h-4" />
+            Push on this device
+          </CardTitle>
+          <CardDescription>
+            Turn this on for each browser and phone you use. To stop them, block notifications
+            for this site in your browser or phone settings.
+          </CardDescription>
         </CardHeader>
+        <CardContent>
+          <PushOptIn status={push.status} enabling={push.enabling} onEnable={push.enable} />
+        </CardContent>
       </Card>
 
       <Card>
@@ -171,7 +134,7 @@ export default function NotificationSettings() {
             <div>
               <CardTitle className="text-base">Weekly digest only</CardTitle>
               <CardDescription>
-                Hold email and push, and send one Monday summary instead. The
+                Hold {DELIVERY} notifications and send one Monday summary instead. The
                 in-app inbox keeps working as normal.
               </CardDescription>
             </div>
@@ -188,16 +151,18 @@ export default function NotificationSettings() {
           <CardTitle className="text-base">What to send</CardTitle>
           <CardDescription>
             {preferences.digestOnly
-              ? "Email and push are paused while the weekly digest is on."
+              ? `${DELIVERY[0].toUpperCase()}${DELIVERY.slice(1)} notifications are paused while the weekly digest is on.`
               : "Per event type. Unchecked boxes stay out of your way entirely."}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-1">
-          <div className="grid grid-cols-[1fr_auto_auto_auto] gap-x-6 gap-y-1 items-center text-xs text-muted-foreground pb-2">
+          <div className={`grid ${GRID_COLUMNS} gap-x-6 gap-y-1 items-center text-xs text-muted-foreground pb-2`}>
             <span />
-            <span className="w-12 text-center">In app</span>
-            <span className="w-12 text-center">Email</span>
-            <span className="w-12 text-center">Push</span>
+            {CHANNELS.map((channel) => (
+              <span key={channel} className="w-12 text-center">
+                {CHANNEL_LABELS[channel]}
+              </span>
+            ))}
           </div>
           <Separator />
           {visibleKinds.map((kind) => {
@@ -206,12 +171,12 @@ export default function NotificationSettings() {
             return (
               <div
                 key={kind}
-                className="grid grid-cols-[1fr_auto_auto_auto] gap-x-6 items-center py-2 border-b last:border-b-0"
+                className={`grid ${GRID_COLUMNS} gap-x-6 items-center py-2 border-b last:border-b-0`}
               >
                 <Label htmlFor={`${kind}-inApp`} className="text-sm font-normal">
                   {NOTIFICATION_KIND_LABELS[kind]}
                 </Label>
-                {(["inApp", "email", "push"] as const).map((channel) => (
+                {CHANNELS.map((channel) => (
                   <div key={channel} className="w-12 flex justify-center">
                     <Checkbox
                       id={`${kind}-${channel}`}
