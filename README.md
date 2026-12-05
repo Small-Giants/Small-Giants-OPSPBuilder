@@ -1,4 +1,6 @@
-# Small Giants OPSP Builder
+# Cascade
+
+Strategic planning and goal tracking for Small Giants, built around the One-Page Strategic Plan (OPSP). The product name lives in `src/lib/brand.ts`.
 
 This project is a Next.js application integrated with Firebase for Authentication and Firestore for the database.
 
@@ -7,7 +9,7 @@ This project is a Next.js application integrated with Firebase for Authenticatio
 - **Frontend:** Next.js 14 (App Router), React, Tailwind CSS
 - **Backend/Database:** Firebase Firestore
 - **Authentication:** Firebase Authentication
-- **Hosting:** Firebase Hosting
+- **Hosting:** Firebase App Hosting (serves opsp.smallgiantsonline.com)
 
 ## Getting Started
 

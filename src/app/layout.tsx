@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Roboto_Slab } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { APP_NAME, APP_TAGLINE, COMPANY_NAME } from "@/lib/brand";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -16,8 +17,9 @@ const robotoSlab = Roboto_Slab({
 });
 
 export const metadata: Metadata = {
-  title: "Scalability Roadmap | Small Giants",
-  description: "7 Attributes of Agile Growth Strategic Planning Tool",
+  title: APP_NAME,
+  description: `${APP_TAGLINE} for ${COMPANY_NAME}`,
+  applicationName: APP_NAME,
 };
 
 export default function RootLayout({

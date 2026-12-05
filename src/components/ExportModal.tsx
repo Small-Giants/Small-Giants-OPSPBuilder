@@ -20,6 +20,7 @@ import { calculateAnnualRollup, calculateGoalProgress } from "@/lib/goal-progres
 import { rockGoalId } from "@/types";
 import { db } from "@/lib/firebase";
 import { doc, collection, onSnapshot, query, where } from "firebase/firestore";
+import { APP_NAME, COMPANY_NAME } from "@/lib/brand";
 import {
   FileTextIcon,
   DownloadIcon,
@@ -857,8 +858,8 @@ export default function ExportModal({ open, onOpenChange }: ExportModalProps) {
     // Footer
     content += `
     <div class="footer">
-      <div class="logo">Small Giants</div>
-      <div>7 Attributes of Agile Growth Framework</div>
+      <div class="logo">${APP_NAME}</div>
+      <div>${COMPANY_NAME} · 7 Attributes of Agile Growth Framework</div>
     </div>
   </div>
 </body>

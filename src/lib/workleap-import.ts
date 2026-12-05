@@ -221,7 +221,7 @@ export function planWorkleapImport(csv: string, context: ImportContext): ImportP
     const owner = context.usersByEmail.get(email);
     if (email && !owner) {
       warnings.push(
-        `Row ${rowNumber} (${title}): no OPSP account for ${email}, imported unassigned.`
+        `Row ${rowNumber} (${title}): no Cascade account for ${email}, imported unassigned.`
       );
     }
 

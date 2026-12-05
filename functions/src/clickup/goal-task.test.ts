@@ -3,7 +3,7 @@ import {
   addMissingPeople,
   currentPeople,
   descriptionWithOpspBlock,
-  OPSP_MARKER,
+  APP_MARKER,
   opspDescriptionBlock,
   planTextFieldChanges,
   raciFieldChange,
@@ -128,7 +128,7 @@ describe("opspDescriptionBlock", () => {
       new Date("2026-11-13T05:00:00Z")
     );
     expect(block).toBe(
-      `***${OPSP_MARKER}*** *(Nov 12, 2026)*\n**Goal:** Ship the dashboard by Q3.\n\n### SMART breakdown\n**Specific:** Ship the dashboard`
+      `***${APP_MARKER}*** *(Nov 12, 2026)*\n**Goal:** Ship the dashboard by Q3.\n\n### SMART breakdown\n**Specific:** Ship the dashboard`
     );
   });
 
@@ -138,7 +138,7 @@ describe("opspDescriptionBlock", () => {
 });
 
 describe("descriptionWithOpspBlock", () => {
-  const block = `**${OPSP_MARKER}** (Nov 12, 2026)\n\n**Goal:** Relaunch the site by June 30.`;
+  const block = `**${APP_MARKER}** (Nov 12, 2026)\n\n**Goal:** Relaunch the site by June 30.`;
 
   it("fills an empty description with the block", () => {
     expect(descriptionWithOpspBlock({ description: "", markdown_description: "" }, block, "x")).toBe(block);
@@ -152,13 +152,18 @@ describe("descriptionWithOpspBlock", () => {
   });
 
   it("adds nothing when the block or the statement is already there", () => {
-    const labelled = { description: `${OPSP_MARKER} (Oct 1, 2026) Older statement`, markdown_description: "x" };
+    const labelled = { description: `${APP_MARKER} (Oct 1, 2026) Older statement`, markdown_description: "x" };
     expect(descriptionWithOpspBlock(labelled, block, "Relaunch the site by June 30.")).toBeNull();
     const hasStatement = {
       description: "Goal: Relaunch the  site by June 30. More notes",
       markdown_description: "**Goal:** Relaunch the site by June 30.\n\nMore notes",
     };
     expect(descriptionWithOpspBlock(hasStatement, block, "Relaunch the site by June 30.")).toBeNull();
+  });
+
+  it("treats a task labelled before the rename as already labelled", () => {
+    const legacy = { description: "Added by OPSP app (Oct 1, 2026) Older statement", markdown_description: "x" };
+    expect(descriptionWithOpspBlock(legacy, block, "Relaunch the site by June 30.")).toBeNull();
   });
 
   it("adds nothing when ClickUp did not return the markdown to keep", () => {
@@ -225,8 +230,8 @@ describe("fillEmptyTaskFields", () => {
   it("leaves set fields alone and never sends the name, but adds missing assignees", () => {
     const changes = fillEmptyTaskFields(
       {
-        description: `${OPSP_MARKER} (Nov 1, 2026) Written by hand in ClickUp`,
-        markdown_description: `**${OPSP_MARKER}** (Nov 1, 2026)\n\nWritten by hand in ClickUp`,
+        description: `${APP_MARKER} (Nov 1, 2026) Written by hand in ClickUp`,
+        markdown_description: `**${APP_MARKER}** (Nov 1, 2026)\n\nWritten by hand in ClickUp`,
         due_date: "1780000000000",
         start_date: "1760000000000",
         assignees: [{ id: 9 }],
@@ -240,7 +245,7 @@ describe("fillEmptyTaskFields", () => {
     const changes = fillEmptyTaskFields(
       {
         description: "Notes",
-        markdown_description: `**${OPSP_MARKER}** (Nov 1, 2026)\n\nNotes`,
+        markdown_description: `**${APP_MARKER}** (Nov 1, 2026)\n\nNotes`,
         due_date: "1780000000000",
         start_date: "1760000000000",
         assignees: [{ id: 7 }, { id: 8 }, { id: 9 }],

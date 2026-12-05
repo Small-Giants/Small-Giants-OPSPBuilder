@@ -11,6 +11,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
+import { CascadeMark } from "@/components/CascadeMark";
+import { APP_NAME, COMPANY_NAME } from "@/lib/brand";
 import { 
   HomeIcon,
   TargetIcon,
@@ -155,19 +157,15 @@ export default function NavigationSidebar({ currentUser, activeItemId, onNavigat
           {!isCollapsed ? (
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-gradient-brand-teal-turquoise flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">SG</span>
-                </div>
+                <CascadeMark />
                 <div>
-                  <h1 className="text-base font-bold text-sidebar-foreground tracking-tight">Small Giants</h1>
-                  <p className="text-[10px] text-muted-foreground leading-tight">7 Attributes of Agile Growth</p>
+                  <h1 className="text-base font-bold text-sidebar-foreground tracking-tight">{APP_NAME}</h1>
+                  <p className="text-[10px] text-muted-foreground leading-tight">by {COMPANY_NAME}</p>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="h-8 w-8 rounded-lg bg-gradient-brand-teal-turquoise flex items-center justify-center mx-auto">
-              <span className="text-white font-bold text-sm">SG</span>
-            </div>
+            <CascadeMark className="mx-auto" />
           )}
           <Button
             variant="ghost"

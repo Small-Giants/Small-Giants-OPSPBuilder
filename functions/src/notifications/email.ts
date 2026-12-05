@@ -47,12 +47,12 @@ export function renderEmail(message: EmailMessage): { html: string; text: string
 <html>
   <body style="margin:0;padding:24px;background:#f5f7f8;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1f2933">
     <table role="presentation" width="100%" style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:32px">
-      <tr><td style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#727272">Small Giants OPSP</td></tr>
+      <tr><td style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#727272">Cascade</td></tr>
       <tr><td style="font-size:20px;font-weight:700;padding-top:8px">${esc(message.heading)}</td></tr>
       <tr><td style="font-size:15px;line-height:1.6;padding-top:12px;color:#3e4c59">${esc(message.body)}</td></tr>
       ${cta}
       <tr><td style="padding-top:32px;font-size:12px;color:#9aa5b1;border-top:1px solid #e5e9eb">
-        You are receiving this because you own or contribute to goals in the OPSP.
+        You are receiving this because you own or contribute to goals in Cascade.
         Change what you get emailed under Settings, Notifications.
       </td></tr>
     </table>

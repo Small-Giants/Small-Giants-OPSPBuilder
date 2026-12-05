@@ -30,7 +30,7 @@ export const EMAIL_FROM = defineString("EMAIL_FROM", {
 });
 
 export const EMAIL_FROM_NAME = defineString("EMAIL_FROM_NAME", {
-  default: "Small Giants OPSP",
+  default: "Cascade",
   description: "Display name shown alongside the from address.",
 });
 

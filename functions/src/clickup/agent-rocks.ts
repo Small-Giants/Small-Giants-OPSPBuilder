@@ -29,7 +29,7 @@ function resolveAssignees(
       if (!people.some((p) => p.id === person.id)) people.push(person);
     } else {
       warnings.push(
-        `${goalTitle}: rock "${rock.title}" names "${written}", who matches no one in the OPSP app or the ClickUp workspace.`
+        `${goalTitle}: rock "${rock.title}" names "${written}", who matches no one in Cascade or the ClickUp workspace.`
       );
     }
   }

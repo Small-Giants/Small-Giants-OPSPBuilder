@@ -7,6 +7,8 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { FcGoogle } from 'react-icons/fc';
+import { CascadeMark } from '@/components/CascadeMark';
+import { APP_NAME, APP_TAGLINE, COMPANY_NAME } from '@/lib/brand';
 
 export default function AuthPage() {
   const router = useRouter();
@@ -41,9 +43,10 @@ export default function AuthPage() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Small Giants</CardTitle>
+          <CascadeMark className="h-12 w-12 rounded-xl mx-auto mb-2" />
+          <CardTitle className="text-2xl font-bold">{APP_NAME}</CardTitle>
           <CardDescription>
-            Strategic Planning Platform
+            {APP_TAGLINE}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -66,7 +69,7 @@ export default function AuthPage() {
 
         </CardContent>
         <CardFooter className="text-center text-sm text-muted-foreground flex justify-center">
-          <p>Access restricted to Small Giants team members</p>
+          <p>Access restricted to {COMPANY_NAME} team members</p>
         </CardFooter>
       </Card>
     </div>

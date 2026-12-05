@@ -23,7 +23,7 @@ messaging.onBackgroundMessage((payload) => {
   const { title, body } = payload.notification || {};
   const url = (payload.data && payload.data.url) || "/";
 
-  self.registration.showNotification(title || "Small Giants OPSP", {
+  self.registration.showNotification(title || "Cascade", {
     body: body || "",
     icon: "/icon-192.png",
     data: { url },

@@ -102,7 +102,7 @@ export default function AuthCard({ user, onSignIn, onSignOut }: AuthCardProps) {
   return (
     <Card className="w-full max-w-md" data-testid="card-auth">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl">Welcome to OPSP</CardTitle>
+        <CardTitle className="text-2xl">Welcome to Cascade</CardTitle>
         <p className="text-muted-foreground">
           Sign in to access your strategic planning workspace
         </p>

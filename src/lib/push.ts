@@ -1,5 +1,6 @@
 import { deleteDoc, doc, setDoc } from "firebase/firestore";
 import { app, db } from "@/lib/firebase";
+import { APP_NAME } from "@/lib/brand";
 
 /**
  * Public VAPID key from Firebase Console, Cloud Messaging, Web configuration.
@@ -81,7 +82,7 @@ export async function listenForForegroundPush(
 
   return onMessage(getMessaging(app), (payload) => {
     handler({
-      title: payload.notification?.title ?? "Small Giants OPSP",
+      title: payload.notification?.title ?? APP_NAME,
       body: payload.notification?.body ?? "",
       url: payload.data?.url,
     });

@@ -23,9 +23,12 @@ export function goalTaskDescription(goal: Pick<Goal, "smart" | "description" | "
 }
 
 /** Labels what the app wrote into a task, and tells the app it already has. */
-export const OPSP_MARKER = "Added by OPSP app";
+export const APP_MARKER = "Added by Cascade";
 
-/** The goal's description under the OPSP label, dated in Arizona time. */
+/** Tasks labelled before the rename must still count as already labelled. */
+const LEGACY_MARKERS = ["Added by OPSP app"];
+
+/** The goal's description under the app's label, dated in Arizona time. */
 export function opspDescriptionBlock(
   goal: Pick<Goal, "smart" | "description" | "statement">,
   now = new Date()
@@ -38,7 +41,7 @@ export function opspDescriptionBlock(
     day: "numeric",
     year: "numeric",
   });
-  return `***${OPSP_MARKER}*** *(${date})*\n${body}`;
+  return `***${APP_MARKER}*** *(${date})*\n${body}`;
 }
 
 const squash = (text: string) => text.replace(/\s+/g, " ").trim().toLowerCase();
@@ -61,7 +64,7 @@ export function descriptionWithOpspBlock(
   if (!plain && !markdown) return block;
 
   const existing = squash(`${plain} ${markdown}`);
-  if (existing.includes(squash(OPSP_MARKER))) return null;
+  if ([APP_MARKER, ...LEGACY_MARKERS].some((m) => existing.includes(squash(m)))) return null;
   if (statement?.trim() && existing.includes(squash(statement))) return null;
   if (!markdown) return null;
   return `${block}\n\n---\n\n${markdown}`;

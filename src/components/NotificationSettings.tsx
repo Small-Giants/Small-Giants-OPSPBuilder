@@ -149,7 +149,7 @@ export default function NotificationSettings() {
               </CardTitle>
               <CardDescription>
                 {pushSupport.supported
-                  ? "Notifications appear even when the OPSP tab is closed. Enable this on each browser you use."
+                  ? "Notifications appear even when the Cascade tab is closed. Enable this on each browser you use."
                   : pushSupport.reason}
               </CardDescription>
             </div>

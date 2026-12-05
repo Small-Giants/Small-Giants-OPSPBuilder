@@ -64,7 +64,7 @@ export async function dispatch(intents: NotificationIntent[]): Promise<number> {
             subject: intent.title,
             heading: intent.title,
             body: intent.body,
-            ctaLabel: "Open the OPSP",
+            ctaLabel: "Open Cascade",
             ctaUrl: url,
             // A retried trigger invocation reuses the key, so Resend collapses
             // it instead of sending the same notice twice.

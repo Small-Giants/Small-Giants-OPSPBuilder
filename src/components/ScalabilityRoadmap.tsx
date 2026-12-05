@@ -27,6 +27,7 @@ import { useGoals } from "@/hooks/use-goals";
 import { useAnnualPriorities } from "@/hooks/use-annual-priorities";
 import { calculateAnnualRollup } from "@/lib/goal-progress";
 import { rockGoalId } from "@/types";
+import { APP_NAME, COMPANY_NAME } from "@/lib/brand";
 
 interface ScalabilityRoadmapProps {
   data?: any;
@@ -863,7 +864,7 @@ export default function ScalabilityRoadmap({ data }: ScalabilityRoadmapProps) {
       )}
 
       <div className="mt-8 text-center">
-        <p className="text-xs text-muted-foreground">Interactive Strategic Planning Tool by Small Giants</p>
+        <p className="text-xs text-muted-foreground">{APP_NAME} · Strategic planning by {COMPANY_NAME}</p>
       </div>
     </div>
   );
