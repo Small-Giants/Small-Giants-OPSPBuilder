@@ -99,7 +99,7 @@ export default function NavigationSidebar({ currentUser, activeItemId, onNavigat
     ];
 
     const userItems: NavigationItem[] = [
-      { id: 'my-goals', label: 'My Goals', icon: <UserIcon className="w-4 h-4" /> },
+      { id: 'my-goals', label: 'Individual Goals', icon: <UserIcon className="w-4 h-4" /> },
       { id: 'rocks', label: 'My Rocks', icon: <TargetIcon className="w-4 h-4" /> },
       { id: 'my-team', label: 'My Team', icon: <UsersIcon className="w-4 h-4" /> },
       { id: 'notification-settings', label: 'Notification Settings', icon: <BellIcon className="w-4 h-4" /> },

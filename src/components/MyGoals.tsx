@@ -70,7 +70,7 @@ export default function MyGoals() {
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <TargetIcon className="w-6 h-6" />
-            My Goals
+            Individual Goals
           </h2>
           <p className="text-muted-foreground text-sm">
             Everything you own or contribute to in {selectedYear}.

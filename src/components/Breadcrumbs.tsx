@@ -22,7 +22,7 @@ const viewConfig: Record<string, { label: string; section: "plan" | "goals" | "u
   "notification-settings": { label: "Notification Settings", section: "user" },
   "goals": { label: "Company Initiatives", section: "goals" },
   "team-goals": { label: "Team Goals", section: "goals" },
-  "my-goals": { label: "My Goals", section: "user" },
+  "my-goals": { label: "Individual Goals", section: "user" },
   "my-team": { label: "My Team", section: "user" },
   "priorities": { label: "Priority Execution", section: "admin" },
   "metrics": { label: "KPI Dashboard", section: "admin" },
